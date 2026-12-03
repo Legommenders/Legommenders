@@ -93,7 +93,7 @@ class IISANOperator(LMOperator):
         self.hidden_states = None  # [N, H, D]
 
     def get_selected_layers(self):
-        if self.config.layer_selection_step > self.num_hidden_layers:
+        if not 1 <= self.config.layer_selection_step <= self.num_hidden_layers:
             raise ValueError(f'layer_selection_step {self.config.layer_selection_step} is larger than num_hidden_layers {self.num_hidden_layers}')
         selected_layers = list(range(0, self.num_hidden_layers, self.config.layer_selection_step))
         margin = self.num_hidden_layers - selected_layers[-1] - 1

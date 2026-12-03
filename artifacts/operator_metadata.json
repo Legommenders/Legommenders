@@ -979,6 +979,203 @@
       "warnings": []
     },
     {
+      "className": "ExternalHFOperator",
+      "configClass": "ExternalHFOperatorConfig",
+      "contract": {
+        "inputShape": "tensor[N, L, input_dim]",
+        "inputs": [
+          {
+            "name": "embeddings",
+            "shape": {
+              "axes": [
+                "N",
+                "L",
+                "input_dim"
+              ],
+              "type": "tensor"
+            },
+            "source": "inputer"
+          }
+        ],
+        "maskShape": "tensor[N, L]",
+        "masks": [
+          {
+            "name": "mask",
+            "shape": {
+              "axes": [
+                "N",
+                "L"
+              ],
+              "type": "tensor"
+            },
+            "source": "inputer"
+          }
+        ],
+        "outputDimPolicy": "config.hidden_size",
+        "outputKind": "vector",
+        "outputShape": "tensor[N, hidden_size]",
+        "outputs": [
+          {
+            "dimPolicy": "config.hidden_size",
+            "kind": "vector",
+            "name": "embedding",
+            "shape": {
+              "axes": [
+                "N",
+                "hidden_size"
+              ],
+              "type": "tensor"
+            },
+            "source": "default"
+          }
+        ],
+        "requires": []
+      },
+      "defaults": {
+        "encoding_mode": "contextual",
+        "freeze_backbone": true,
+        "freeze_token_embeddings": true,
+        "lora_alpha": 128,
+        "lora_dropout": 0.1,
+        "lora_r": 32,
+        "lora_target_modules": "",
+        "revision": "main",
+        "tokenizer_id": "",
+        "tokenizer_revision": "",
+        "tune_from": 0,
+        "use_lora": false
+      },
+      "displayName": "External HF",
+      "explain": "",
+      "flags": {
+        "allowCaching": true,
+        "flattenMode": false
+      },
+      "id": "ExternalHF",
+      "inputer": {
+        "className": "ConcatInputer",
+        "outputSingleSequence": true
+      },
+      "kind": "operator",
+      "metadataSource": {
+        "base": "ast",
+        "docstring": false,
+        "overrides": false
+      },
+      "module": "model.operators.external_hf_operator",
+      "notes": [],
+      "params": [
+        {
+          "dataType": "str",
+          "key": "model_id",
+          "label": "model_id",
+          "source": "config_signature",
+          "type": "text"
+        },
+        {
+          "dataType": "str",
+          "default": "main",
+          "key": "revision",
+          "label": "revision",
+          "source": "config_signature",
+          "type": "text"
+        },
+        {
+          "dataType": "str",
+          "default": "",
+          "key": "tokenizer_id",
+          "label": "tokenizer_id",
+          "source": "config_signature",
+          "type": "text"
+        },
+        {
+          "dataType": "str",
+          "default": "",
+          "key": "tokenizer_revision",
+          "label": "tokenizer_revision",
+          "source": "config_signature",
+          "type": "text"
+        },
+        {
+          "dataType": "str",
+          "default": "contextual",
+          "key": "encoding_mode",
+          "label": "encoding_mode",
+          "source": "config_signature",
+          "type": "text"
+        },
+        {
+          "dataType": "bool",
+          "default": true,
+          "key": "freeze_backbone",
+          "label": "freeze_backbone",
+          "source": "config_signature",
+          "type": "boolean"
+        },
+        {
+          "dataType": "bool",
+          "default": true,
+          "key": "freeze_token_embeddings",
+          "label": "freeze_token_embeddings",
+          "source": "config_signature",
+          "type": "boolean"
+        },
+        {
+          "dataType": "bool",
+          "default": false,
+          "key": "use_lora",
+          "label": "use_lora",
+          "source": "config_signature",
+          "type": "boolean"
+        },
+        {
+          "dataType": "int",
+          "default": 128,
+          "key": "lora_alpha",
+          "label": "lora_alpha",
+          "source": "config_signature",
+          "type": "number"
+        },
+        {
+          "dataType": "int",
+          "default": 32,
+          "key": "lora_r",
+          "label": "lora_r",
+          "source": "config_signature",
+          "type": "number"
+        },
+        {
+          "dataType": "float",
+          "default": 0.1,
+          "key": "lora_dropout",
+          "label": "lora_dropout",
+          "source": "config_signature",
+          "type": "number"
+        },
+        {
+          "dataType": "str",
+          "default": "",
+          "key": "lora_target_modules",
+          "label": "lora_target_modules",
+          "source": "config_signature",
+          "type": "text"
+        },
+        {
+          "dataType": "int",
+          "default": 0,
+          "key": "tune_from",
+          "label": "tune_from",
+          "source": "config_signature",
+          "type": "number"
+        }
+      ],
+      "roles": [
+        "item",
+        "user"
+      ],
+      "warnings": []
+    },
+    {
       "className": "FastformerOperator",
       "configClass": "FastformerOperatorConfig",
       "contract": {
